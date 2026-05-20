@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadə Giriş Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS Kitabxanası -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <div class="container" id="auth-box">
+        <!-- ERROR MESSAGE -->
+        <div id="error-msg" class="error-hide">Səhv baş verdi!</div>
+
+        <!-- REGISTRATION FORM -->
+        <div id="register-page" class="form-section">
+            <h2>Qeydiyyat</h2>
+            <input type="email" id="reg-email" placeholder="Gmail ünvanınız" required>
+            <input type="password" id="reg-pass" placeholder="Şifrə" required>
+            <input type="password" id="reg-pass-rep" placeholder="Şifrə təkrarı" required>
+            <button onclick="sendCode()">Kod Göndər</button>
+            
+            <!-- Kod doğrulama sahəsi (gizli başlayır) -->
+            <div id="verification-section" style="display:none; margin-top: 15px;">
+                <input type="text" id="verify-code" placeholder="E-maildəki kodu daxil edin">
+                <button onclick="verifyAndRegister()" class="verify-btn">Təsdiqlə və Qeydiyyatı Tamamla</button>
+            </div>
+
+            <p>Hesabınız var? <span class="link" onclick="switchPage('login')">Daxil olun</span></p>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-page" class="form-section" style="display:none;">
+            <h2>Giriş</h2>
+            <input type="email" id="login-email" placeholder="Gmail ünvanınız" required>
+            <input type="password" id="login-pass" placeholder="Şifrə" required>
+            <button onclick="loginUser()">Daxil Ol</button>
+            <p>Hesabınız yoxdur? <span class="link" onclick="switchPage('register')">Qeydiyyatdan keçin</span></p>
+        </div>
+
+        <!-- MAIN MENU (Daxil olandan sonra) -->
+        <div id="main-menu" class="form-section" style="display:none;">
+            <h2>Xoş Gəldiniz!</h2>
+            <p>Bu, sizin sadə ana menyunuzdur.</p>
+            <p>İstifadəçi: <strong id="user-display"></strong></p>
+            <button onclick="logout()" class="logout-btn">Çıxış Et</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+              </html>
+              
